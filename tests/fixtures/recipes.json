@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "recipes": [
+    {
+      "id": "chickpea-stew",
+      "name": "Chickpea Stew",
+      "serves": 2,
+      "kcal": 500,
+      "timeMinutes": 25,
+      "protein": 20,
+      "carbs": 50,
+      "fat": 14,
+      "tags": ["healthy"],
+      "diets": ["vegetarian", "vegan", "halal", "kosher"],
+      "priorities": ["healthy", "plantForward", "quickPrep"],
+      "appliances": ["hob"],
+      "cuisine": "North African",
+      "proteinType": "veg",
+      "tier": "budget",
+      "familiarity": "anchor",
+      "family": true,
+      "spice": "mild",
+      "ingredients": [
+        {"name": "Chickpeas", "amount": 400, "unit": "g", "price": 0.9, "priceUS": 1.1, "aisle": "tins", "allergens": [], "isStaple": false},
+        {"name": "Tomato", "amount": 400, "unit": "g", "price": 0.8, "priceUS": 1.0, "aisle": "veg", "allergens": [], "isStaple": false}
+      ]
+    },
+    {
+      "id": "tofu-stir-fry",
+      "name": "Tofu Stir Fry",
+      "serves": 2,
+      "kcal": 480,
+      "timeMinutes": 20,
+      "protein": 28,
+      "carbs": 30,
+      "fat": 18,
+      "tags": ["healthy"],
+      "diets": ["vegetarian", "vegan"],
+      "priorities": ["highProtein", "quickPrep"],
+      "appliances": ["hob"],
+      "cuisine": "Chinese",
+      "proteinType": "tofu",
+      "tier": "everyday",
+      "familiarity": "variety",
+      "family": false,
+      "spice": "mild",
+      "ingredients": [
+        {"name": "Tofu", "amount": 300, "unit": "g", "price": 1.8, "priceUS": 2.2, "aisle": "fridge", "allergens": ["soy"], "isStaple": false},
+        {"name": "Broccoli", "amount": 200, "unit": "g", "price": 0.9, "priceUS": 1.2, "aisle": "veg", "allergens": [], "isStaple": false}
+      ]
+    },
+    {
+      "id": "chicken-traybake",
+      "name": "Chicken Traybake",
+      "serves": 2,
+      "kcal": 650,
+      "timeMinutes": 40,
+      "protein": 45,
+      "carbs": 36,
+      "fat": 36,
+      "tags": ["healthy"],
+      "diets": ["halal", "glutenFree"],
+      "priorities": ["highProtein"],
+      "appliances": ["oven"],
+      "cuisine": "North African",
+      "proteinType": "chicken",
+      "tier": "everyday",
+      "familiarity": "anchor",
+      "family": true,
+      "spice": "medium",
+      "ingredients": [
+        {"name": "Chicken Thigh", "amount": 500, "unit": "g", "price": 3.5, "priceUS": 4.5, "aisle": "meatFish", "allergens": [], "isStaple": false},
+        {"name": "Potato", "amount": 400, "unit": "g", "price": 0.6, "priceUS": 0.8, "aisle": "veg", "allergens": [], "isStaple": false}
+      ]
+    },
+    {
+      "id": "beef-ragu",
+      "name": "Beef Ragu",
+      "serves": 2,
+      "kcal": 720,
+      "timeMinutes": 50,
+      "protein": 38,
+      "carbs": 60,
+      "fat": 28,
+      "tags": ["comfort"],
+      "diets": ["halal"],
+      "priorities": ["comfortFood", "meatLover"],
+      "appliances": ["hob"],
+      "cuisine": "Italian",
+      "proteinType": "beef",
+      "tier": "treat",
+      "familiarity": "variety",
+      "family": false,
+      "spice": "none",
+      "ingredients": [
+        {"name": "Beef Mince", "amount": 400, "unit": "g", "price": 4.5, "priceUS": 6.0, "aisle": "meatFish", "allergens": [], "isStaple": false},
+        {"name": "Pasta", "amount": 200, "unit": "g", "price": 0.7, "priceUS": 0.9, "aisle": "dry", "allergens": ["gluten"], "isStaple": false}
+      ]
+    },
+    {
+      "id": "salmon-bowl",
+      "name": "Salmon Bowl",
+      "serves": 2,
+      "kcal": 610,
+      "timeMinutes": 25,
+      "protein": 40,
+      "carbs": 42,
+      "fat": 22,
+      "tags": ["healthy"],
+      "diets": ["pescatarian", "halal"],
+      "priorities": ["highProtein", "quickPrep"],
+      "appliances": ["hob"],
+      "cuisine": "Japanese",
+      "proteinType": "fish",
+      "tier": "everyday",
+      "familiarity": "variety",
+      "family": false,
+      "spice": "none",
+      "ingredients": [
+        {"name": "Salmon", "amount": 280, "unit": "g", "price": 5.5, "priceUS": 7.0, "aisle": "meatFish", "allergens": ["fish"], "isStaple": false},
+        {"name": "Rice", "amount": 150, "unit": "g", "price": 0.4, "priceUS": 0.5, "aisle": "dry", "allergens": [], "isStaple": false}
+      ]
+    },
+    {
+      "id": "lentil-dal",
+      "name": "Lentil Dal",
+      "serves": 2,
+      "kcal": 430,
+      "timeMinutes": 30,
+      "protein": 22,
+      "carbs": 55,
+      "fat": 10,
+      "tags": ["healthy"],
+      "diets": ["vegetarian", "vegan", "halal", "kosher", "glutenFree"],
+      "priorities": ["healthy", "plantForward"],
+      "appliances": ["hob"],
+      "cuisine": "Indian",
+      "proteinType": "lentil",
+      "tier": "budget",
+      "familiarity": "anchor",
+      "family": true,
+      "spice": "hot",
+      "ingredients": [
+        {"name": "Red Lentils", "amount": 200, "unit": "g", "price": 0.7, "priceUS": 0.9, "aisle": "dry", "allergens": [], "isStaple": false},
+        {"name": "Onion", "amount": 150, "unit": "g", "price": 0.3, "priceUS": 0.4, "aisle": "veg", "allergens": [], "isStaple": false}
+      ]
+    },
+    {
+      "id": "pork-chops",
+      "name": "Pork Chops",
+      "serves": 2,
+      "kcal": 680,
+      "timeMinutes": 35,
+      "protein": 42,
+      "carbs": 20,
+      "fat": 40,
+      "tags": [],
+      "diets": ["glutenFree"],
+      "priorities": ["meatLover"],
+      "appliances": ["hob"],
+      "cuisine": "British",
+      "proteinType": "pork",
+      "tier": "everyday",
+      "familiarity": "variety",
+      "family": false,
+      "spice": "none",
+      "ingredients": [
+        {"name": "Pork Chop", "amount": 400, "unit": "g", "price": 3.8, "priceUS": 4.8, "aisle": "meatFish", "allergens": [], "isStaple": false}
+      ]
+    }
+  ]
+}

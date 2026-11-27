@@ -1,0 +1,8 @@
+[project]
+name = "mealie-alt"
+version = "0.1.0"
+description = "Whipp-style budget meal planner for Mealie"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+include = ["whipp_planner*"]

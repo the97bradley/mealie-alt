@@ -48,6 +48,32 @@ class RandomPlanEntryCreate(MealieModel):
     _validate_end_date = field_validator("end_date")(validate_end_date)
 
 
+class WhippPlanCreate(MealieModel):
+    """Inputs for the Whipp-style budget planner (on-device algorithm port)."""
+
+    week_start: date
+    budget: float = 80
+    people: int = Field(default=2, ge=1)
+    store: str = "tesco"
+    diets: list[str] = []
+    dislikes: list[str] = []
+    priorities: list[str] = []
+    kitchen: list[str] = ["oven", "hob", "microwave"]
+    meals_per_day: int = Field(default=1, ge=1, le=3)
+    cooking_days: list[int] = [0, 1, 2, 3, 4]
+    kid_friendly: bool = False
+    entry_type: PlanEntryType = PlanEntryType.dinner
+    seed: int | None = None
+
+
+class WhippGroceryItem(MealieModel):
+    name: str
+    aisle: str
+    amount: float
+    unit: str
+    est_price: float
+
+
 class PlanEntryReorderUpdate(MealieModel):
     date: date
     end_date: datetime.date | None = None
@@ -105,3 +131,13 @@ class PlanEntryOut(PlanEntryUpdate, MealieOutModel):
 
 class PlanEntryPagination(PaginationBase):
     items: list[PlanEntryOut]
+
+
+class WhippPlanOut(MealieModel):
+    store: str
+    budget: float
+    people: int
+    est_spent: float
+    over_budget: bool
+    groceries: list[WhippGroceryItem]
+    entries: list[PlanEntryOut]

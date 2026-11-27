@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 from functools import cached_property
 from uuid import UUID
 
@@ -19,6 +19,9 @@ from mealie.schema.meal_plan.new_meal import (
     PlanEntryReorderUpdate,
     PlanEntryType,
     RandomPlanEntryCreate,
+    WhippGroceryItem,
+    WhippPlanCreate,
+    WhippPlanOut,
 )
 from mealie.schema.meal_plan.plan_rules import PlanRulesDay
 from mealie.schema.recipe.recipe import RecipeOut
@@ -28,7 +31,9 @@ from mealie.services.event_bus_service.event_types import (
     EventOperation,
     EventTypes,
 )
+from mealie.services.meal_plan.whipp import SLOT_ENTRY, plan_from_recipes, recipe_scale, uuid_of
 from mealie.services.query_filter.builder import QueryFilterBuilder
+from whipp_planner.models import Preferences
 
 router = APIRouter(prefix="/households/mealplans", tags=["Households: Meal Plans"])
 
@@ -213,6 +218,79 @@ class GroupMealplanController(BaseCrudController):
         )
 
         return result
+
+    @router.post("/whipp", response_model=WhippPlanOut)
+    def create_whipp_week(self, data: WhippPlanCreate):
+        """Score the household recipe library the way Whipp does and write a week of meal-plan rows."""
+        recipes_page = self.group_recipes.by_user(self.user.id).page_all(
+            PaginationQuery(page=1, per_page=-1),
+        )
+        recipes: list[RecipeOut] = []
+        for summary in recipes_page.items:
+            full = self.group_recipes.get_one(summary.id, "id")
+            if full:
+                recipes.append(full)
+
+        prefs = Preferences(
+            shop=data.store,
+            budget=data.budget,
+            people=data.people,
+            diets=data.diets,
+            dislikes=data.dislikes,
+            priorities=data.priorities,
+            kitchen=data.kitchen,
+            meals_per_day=data.meals_per_day,
+            cooking_days=data.cooking_days,
+            kid_friendly=data.kid_friendly,
+        )
+        plan = plan_from_recipes(recipes, prefs, seed=data.seed)
+        if not plan.meals:
+            raise not_found(self.t("mealplan.no-recipes-match-your-rules"))
+
+        created: list[PlanEntryOut] = []
+        recipe_by_id = {str(r.id): r for r in recipes}
+        for meal in plan.meals:
+            recipe = recipe_by_id[meal.recipe_id]
+            if data.meals_per_day == 1:
+                entry_type = data.entry_type
+            else:
+                entry_type = PlanEntryType(SLOT_ENTRY.get(meal.slot, data.entry_type.value))
+            result = self.mixins.create_one(
+                PlanEntrySave(
+                    date=data.week_start + timedelta(days=meal.day),
+                    entry_type=entry_type,
+                    recipe_id=uuid_of(meal.recipe_id),
+                    recipe_scale=recipe_scale(recipe, data.people),
+                    group_id=self.group_id,
+                    user_id=self.user.id,
+                )
+            )
+            created.append(result)
+            self.publish_event(
+                event_type=EventTypes.mealplan_entry_created,
+                document_data=EventMealplanData(
+                    operation=EventOperation.create,
+                    mealplan_id=result.id,
+                    recipe_id=recipe.id,
+                    recipe_name=recipe.name,
+                    recipe_slug=recipe.slug,
+                    date=result.date,
+                    end_date=result.end_date,
+                ),
+                group_id=result.group_id,
+                household_id=result.household_id,
+                message=self._notification_message(EventOperation.create, result),
+            )
+
+        return WhippPlanOut(
+            store=plan.store,
+            budget=plan.budget,
+            people=plan.people,
+            est_spent=plan.est_spent,
+            over_budget=plan.over_budget,
+            groceries=[WhippGroceryItem(**g.__dict__) for g in plan.groceries],
+            entries=created,
+        )
 
     @router.put("/reorder", status_code=204)
     def reorder(self, days: list[PlanEntryReorderUpdate]):

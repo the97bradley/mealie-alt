@@ -9,6 +9,9 @@ from .new_meal import (
     PlanEntryType,
     PlanEntryUpdate,
     RandomPlanEntryCreate,
+    WhippGroceryItem,
+    WhippPlanCreate,
+    WhippPlanOut,
 )
 from .plan_rules import PlanRulesCreate, PlanRulesDay, PlanRulesOut, PlanRulesPagination, PlanRulesSave, PlanRulesType
 
@@ -21,6 +24,9 @@ __all__ = [
     "PlanEntryType",
     "PlanEntryUpdate",
     "RandomPlanEntryCreate",
+    "WhippGroceryItem",
+    "WhippPlanCreate",
+    "WhippPlanOut",
     "PlanRulesCreate",
     "PlanRulesDay",
     "PlanRulesOut",

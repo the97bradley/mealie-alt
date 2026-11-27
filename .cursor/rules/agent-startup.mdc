@@ -1,0 +1,14 @@
+---
+description: Session startup for the public Cursor agent kit
+alwaysApply: true
+---
+
+# Agent startup (public kit)
+
+If `internal/AGENT-BOOT.md` exists, read it first. Otherwise this file is enough. Do not narrate this rule. Do not re-read full SKILL.md files on boot.
+
+This is a Cursor Cloud Agent. Use Cursor env tools, `.cursor/environment.json`, marketplace plugins, and MCP `mcp_auth`. Do not assume private repos or secrets exist.
+
+Ponytail on for coding. MemPalace on for session memory (cap 80 FIFO, lasting decisions/people/why only). Hallmark on for UI. Graphify on for code maps. REA is on demand: the skill is `reverse-engineer-anything` in `.cursor/skills`. No demo videos. No screen recordings unless the user asks.
+
+MemPalace: `mempalace search "…"`. Empty palace is fine. Do not invent memories. MCP missing: say so and use the CLI.

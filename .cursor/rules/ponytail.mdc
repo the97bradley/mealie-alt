@@ -1,0 +1,8 @@
+---
+description: Ponytail default coding mode
+alwaysApply: true
+---
+
+# Ponytail
+
+Ponytail on for coding. Lazy senior: YAGNI, reuse, stdlib, one line, then minimum code. Off only on `stop ponytail` / `normal mode`. Do not re-read the full `SKILL.md` on boot.

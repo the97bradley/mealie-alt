@@ -1,0 +1,14 @@
+---
+description: Graphify code maps on Cursor Cloud
+alwaysApply: true
+---
+
+# Graphify
+
+On Cursor Cloud, do not wait at graphify's 500-file ask. Do not dispatch extraction subagents for a huge tree.
+
+- Missing `graphify-out/graph.json`: `graphify extract . --code-only`
+- `--update`: `graphify update .`
+- Question with an existing graph: `graphify query` / `path` / `explain` before Read, Grep, Glob, or Bash exploration
+- After code edits: `graphify update .`
+- Commit `graph.json` when the repo wants it

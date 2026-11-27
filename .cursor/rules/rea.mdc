@@ -1,0 +1,10 @@
+---
+description: REA is reverse-engineer-anything. Alias Rea/REA to that skill.
+alwaysApply: true
+---
+
+# REA
+
+REA, Rea, and reverse-engineer-anything are the same skill. When the user says REA, Rea, reverse engineer, decompile, or shipped binary/package, read `.cursor/skills/reverse-engineer-anything/SKILL.md` immediately. Do not guess React, Read, or a person's name. Do not re-read the full skill on boot.
+
+If a `rea` MCP namespace is present, use it. If it is missing, say MCP is not connected for this Cloud Agent and use `npx -y rea-agents@6.4.0` as the CLI fallback.

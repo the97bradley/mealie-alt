@@ -8,6 +8,8 @@ python3 -m whipp_planner --catalog tests/fixtures/recipes.json --store tesco --b
 
 On a running instance: `POST /api/households/mealplans/whipp`.
 
+Sideload the debug APK: [apk/mealie-alt-debug.apk](https://github.com/the97bradley/mealie-alt/raw/main/apk/mealie-alt-debug.apk). Enable install from unknown sources. It is debug-signed (`com.the97bradley.mealiealt`).
+
 ---
 
 [![Latest Release][latest-release-shield]][latest-release-url]

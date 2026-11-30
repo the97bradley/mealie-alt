@@ -9,12 +9,12 @@ function assert(cond, msg) {
 }
 
 const prefs = {
-  shop: "tesco",
+  shop: "walmart",
   budget: 80,
   people: 2,
   diets: ["vegan"],
   priorities: ["plantForward"],
-  kitchen: ["oven", "hob", "microwave"],
+  kitchen: ["oven", "stove", "microwave"],
   cookingDays: [0, 1, 2, 3, 4],
   mealsPerDay: 1,
 };
@@ -39,9 +39,15 @@ assert(app.includes('req.open("GET", "recipes.json")'), "app must fetch recipes.
 assert(RECIPES.length >= 1479, "catalog should include the full Whipp recipe bank, got " + RECIPES.length);
 assert(RECIPES.every((r) => r.steps && r.steps.length && r.blurb && (r.image || r.photo)), "every recipe needs method, photo and blurb");
 assert(RECIPES.some((r) => r.id === "harissa-chicken-chickpea-traybake"), "known Whipp dish should be present");
+assert(Object.values(planner.STORE_MARKET).every((m) => m === "us"), "stores must be US-only");
+assert(!Object.keys(planner.STORE_MARKET).includes("tesco"), "UK stores must be gone");
+assert(!RECIPES.some((r) => /prawn/i.test(r.name)), "dish names should use shrimp, not prawn");
+assert(RECIPES.some((r) => /Shrimp/.test(r.name)), "dish names should use Shrimp");
 
 const { execFileSync } = require("child_process");
 const harissa = RECIPES.find((r) => r.id === "harissa-chicken-chickpea-traybake");
+assert(harissa.ingredients[0].unit === "oz", "ingredient amounts should be ounces, got " + harissa.ingredients[0].unit);
+assert(/lb|oz/.test(harissa.ingredients[0].displayQty), "display qty should be US customary");
 const hero = "https://d2hxodptfuw1p7.cloudfront.net/heroes/" + harissa.photo + ".jpg";
 const head = execFileSync("curl", ["-sI", "-L", "--max-time", "20", hero], { encoding: "utf8" });
 assert(/HTTP\/\d(?:\.\d)? 200/.test(head), "hero CDN should serve " + hero + "\n" + head.slice(0, 200));

@@ -54,7 +54,7 @@ class WhippPlanCreate(MealieModel):
     week_start: date
     budget: float = 80
     people: int = Field(default=2, ge=1)
-    store: str = "tesco"
+    store: str = "walmart"
     diets: list[str] = []
     dislikes: list[str] = []
     priorities: list[str] = []

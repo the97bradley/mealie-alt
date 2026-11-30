@@ -3,7 +3,7 @@
 Fork of [Mealie](https://github.com/mealie-recipes/mealie) with Whipp-style weekly planning: given a grocery budget, household size, diets, and store, it scores your recipe library and writes a week of meal-plan entries.
 
 ```bash
-python3 -m whipp_planner --catalog tests/fixtures/recipes.json --store tesco --budget 80 --people 2 --diet vegan
+python3 -m whipp_planner --catalog tests/fixtures/recipes.json --store walmart --budget 80 --people 2 --diet vegan
 ```
 
 On a running instance: `POST /api/households/mealplans/whipp`.

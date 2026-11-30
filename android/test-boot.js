@@ -13,8 +13,8 @@ if (process.argv.includes("--library")) {
   const RECIPES = require(path.join(assets, "recipes.json"));
   const planner = require(path.join(assets, "planner.js"));
   const prefs = {
-    shop: "tesco", budget: 80, people: 2, diets: [], priorities: [],
-    kitchen: ["oven", "hob", "microwave"], cookingDays: [0, 1, 2, 3, 4],
+    shop: "walmart", budget: 80, people: 2, diets: [], priorities: [],
+    kitchen: ["oven", "stove", "microwave"], cookingDays: [0, 1, 2, 3, 4],
     mealsPerDay: 1, kidFriendly: false, weekStartDay: 0, alreadyHave: [],
     planAroundHave: true, dislikes: [], lovedDishes: [], hiddenDishes: [], swapCounts: {},
   };

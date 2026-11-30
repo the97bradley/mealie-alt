@@ -12,24 +12,16 @@
     "gutFriendly", "comfortFood", "plantForward", "batchCook", "antiInflammatory",
     "lowFat", "lowCalorie", "meatLover", "lowerSugar", "highFibre", "macroTargets",
   ];
-  const APPLIANCES = ["oven", "hob", "airFryer", "microwave", "riceCooker", "slowCooker"];
+  const APPLIANCES = ["oven", "stove", "airFryer", "microwave", "riceCooker", "slowCooker"];
   const STORE_LABELS = {
-    sainsburys: "Sainsbury's", tesco: "Tesco", aldi: "Aldi", lidl: "Lidl", asda: "Asda",
-    morrisons: "Morrisons", waitrose: "Waitrose", mands: "M&S", coop: "Co-op",
-    wholeFoodsUK: "Whole Foods UK", walmart: "Walmart", kroger: "Kroger", target: "Target",
-    aldiUS: "Aldi US", publix: "Publix", safeway: "Safeway", wholeFoods: "Whole Foods",
-    wegmans: "Wegmans", traderJoes: "Trader Joe's", costco: "Costco", heb: "H-E-B",
-    meijer: "Meijer", stopShop: "Stop & Shop", foodLion: "Food Lion", winco: "WinCo",
-    staterBros: "Stater Bros", sprouts: "Sprouts", shopRite: "ShopRite", bjs: "BJ's",
-    giant: "Giant", weis: "Weis", marketBasket: "Market Basket", priceRite: "Price Rite",
-    groceryOutlet: "Grocery Outlet", amazonFresh: "Amazon Fresh", woolworths: "Woolworths",
-    coles: "Coles", aldiAU: "Aldi AU", iga: "IGA", loblaws: "Loblaws", noFrills: "No Frills",
-    superstore: "Superstore", walmartCA: "Walmart CA", metro: "Metro", sobeys: "Sobeys",
-    mercadona: "Mercadona", carrefour: "Carrefour", leclerc: "Leclerc", carrefourFR: "Carrefour FR",
-    edeka: "Edeka", rewe: "Rewe", tescoIE: "Tesco IE", dunnes: "Dunnes", superValu: "SuperValu",
-    aldiIE: "Aldi IE", lidlIE: "Lidl IE",
+    walmart: "Walmart", kroger: "Kroger", target: "Target", aldiUS: "Aldi",
+    publix: "Publix", safeway: "Safeway", wholeFoods: "Whole Foods", wegmans: "Wegmans",
+    traderJoes: "Trader Joe's", costco: "Costco", heb: "H-E-B", meijer: "Meijer",
+    stopShop: "Stop & Shop", foodLion: "Food Lion", winco: "WinCo", staterBros: "Stater Bros",
+    sprouts: "Sprouts", shopRite: "ShopRite", bjs: "BJ's", giant: "Giant", weis: "Weis",
+    marketBasket: "Market Basket", priceRite: "Price Rite", groceryOutlet: "Grocery Outlet",
+    amazonFresh: "Amazon Fresh",
   };
-  const MARKET_CCY = { uk: "GBP", us: "USD", au: "AUD", ca: "CAD", es: "EUR", fr: "EUR", de: "EUR", ie: "EUR" };
   const KEY = "whipp.v2";
 
   function label(id) {
@@ -37,14 +29,16 @@
       glutenFree: "Gluten-free", dairyFree: "Dairy free", nutFree: "Nut free",
       noPork: "No pork", noFish: "No fish", noShellfish: "No shellfish", noBeef: "No beef",
       noLamb: "No lamb", noEggs: "No eggs", noSoy: "No soy", noSesame: "No sesame",
-      noCelery: "No celery", noMustard: "No mustard", noSulphites: "No sulphites",
+      noCelery: "No celery", noMustard: "No mustard", noSulphites: "No sulfites",
       noLupin: "No lupin", noSeedOils: "No seed oils", lowFodmap: "Low FODMAP",
-      quickPrep: "Quick prep", highProtein: "High protein", familyFavourites: "Family favourites",
+      quickPrep: "Quick prep", highProtein: "High protein", familyFavourites: "Family favorites",
       lowCarb: "Low carb", gutFriendly: "Gut friendly", comfortFood: "Comfort food",
       plantForward: "Plant-forward", batchCook: "Batch cook", antiInflammatory: "Anti inflammatory",
       lowFat: "Low fat", lowCalorie: "Low calorie", meatLover: "Meat lover",
-      lowerSugar: "Lower sugar", highFibre: "High fibre", macroTargets: "Macro targets",
+      lowerSugar: "Lower sugar", highFibre: "High fiber", macroTargets: "Macro targets",
       airFryer: "Air fryer", riceCooker: "Rice cooker", slowCooker: "Slow cooker",
+      stove: "Stove", cupboard: "Pantry", chilledDairy: "Dairy", meatFish: "Meat & seafood",
+      fruitVeg: "Produce",
     };
     if (named[id]) return named[id];
     return String(id).replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
@@ -74,16 +68,16 @@
 
   function defaultPrefs() {
     return {
-      shop: "tesco",
+      shop: "walmart",
       budget: 80,
       people: 2,
       diets: [],
       priorities: [],
-      kitchen: ["oven", "hob", "microwave"],
+      kitchen: ["oven", "stove", "microwave"],
       cookingDays: [0, 1, 2, 3, 4],
       mealsPerDay: 1,
       kidFriendly: false,
-      weekStartDay: 0,
+      weekStartDay: 6,
       alreadyHave: [],
       planAroundHave: true,
       dislikes: [],
@@ -111,10 +105,21 @@
   const state = Object.assign({ tab: "plan", route: "home", recipeId: null, mealIndex: null, toast: "", storeQuery: "" }, load());
   if (!state.prefs) state.prefs = defaultPrefs();
   if (!state.checked) state.checked = {};
+  if (!STORE_LABELS[state.prefs.shop]) state.prefs.shop = "walmart";
+  state.prefs.kitchen = (state.prefs.kitchen || []).map((k) => (k === "hob" ? "stove" : k));
+  if (!state.prefs.kitchen.length) state.prefs.kitchen = ["stove"];
 
-  function fmt(n, shop) {
-    const market = (WhippPlanner.STORE_MARKET || {})[shop || state.prefs.shop] || "uk";
-    return new Intl.NumberFormat(undefined, { style: "currency", currency: MARKET_CCY[market] || "GBP" }).format(n);
+  function fmt(n) {
+    return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(n);
+  }
+
+  function fmtQty(amount, unit) {
+    let amt = Number(amount) || 0;
+    let u = unit || "";
+    if (u === "oz" && amt >= 16) { amt /= 16; u = "lb"; }
+    if (u === "fl oz" && amt >= 8) { amt /= 8; u = amt === 1 ? "cup" : "cups"; }
+    const n = Math.round(amt * 10) / 10;
+    return n + (u ? " " + u : "");
   }
 
   function toast(msg) {
@@ -218,13 +223,13 @@
       },
       {
         title: "Already in your kitchen",
-        hint: "Plan meals around these. Skip if the cupboards are a mystery.",
+        hint: "Plan meals around these. Skip if the pantry is a mystery.",
         body:
           "<input id='have' type='text' placeholder='chicken, rice, chickpeas' value='" + escapeHtml((p.alreadyHave || []).join(", ")) + "'>",
       },
       {
         title: "Your kitchen",
-        hint: "Oven, hob and microwave are on unless you say otherwise.",
+        hint: "Oven, stove and microwave are on unless you say otherwise.",
         body: "<div class='chips' id='kitchen'>" + chips(APPLIANCES, p.kitchen, "app") + "</div>",
       },
     ];
@@ -247,7 +252,7 @@
     const keys = Object.keys(WhippPlanner.STORE_MARKET || STORE_LABELS);
     const rows = keys.filter((k) => labelStore(k).toLowerCase().includes(q)).map((k) => {
       const on = state.prefs.shop === k;
-      return "<button type='button' class='rowbtn' data-store='" + k + "' aria-pressed='" + on + "'><span>" + labelStore(k) + "</span><span>" + (WhippPlanner.STORE_MARKET[k] || "").toUpperCase() + "</span></button>";
+      return "<button type='button' class='rowbtn' data-store='" + k + "' aria-pressed='" + on + "'><span>" + labelStore(k) + "</span></button>";
     }).join("");
     return "<input id='storeq' type='text' placeholder='Search stores' value='" + escapeHtml(state.storeQuery || "") + "'><div class='stores'>" + rows + "</div>";
   }
@@ -306,11 +311,11 @@
         const key = g.name;
         const on = !!state.checked[key];
         const amt = Math.round(g.amount * 10) / 10;
-        return "<label class='groc" + (on ? " done" : "") + "'><input type='checkbox' data-item='" + escapeHtml(key) + "'" + (on ? " checked" : "") + "><span>" + escapeHtml(g.name) + (g.unit ? ", " + amt + g.unit : "") + "</span><span>" + fmt(g.estPrice) + "</span></label>";
+        return "<label class='groc" + (on ? " done" : "") + "'><input type='checkbox' data-item='" + escapeHtml(key) + "'" + (on ? " checked" : "") + "><span>" + escapeHtml(g.name) + (g.unit ? ", " + fmtQty(amt, g.unit) : "") + "</span><span>" + fmt(g.estPrice) + "</span></label>";
       }).join("");
     }).join("");
     return (
-      "<section class='screen'><p class='mark'>Whipp</p><h2>Shop list</h2>" +
+      "<section class='screen'><p class='mark'>Whipp</p><h2>Grocery list</h2>" +
       (groceries.length ? body : "<p class='hint'>Plan a week first, then add meals to it.</p>") +
       cart + "</section>" + tabbar("list")
     );
@@ -329,7 +334,7 @@
       return "<button type='button' class='dish' data-recipe='" + r.id + "'>" +
         photo(r, "hero") +
         "<span class='body'><span class='name'>" + escapeHtml(r.name) + "</span>" +
-        "<span class='day'>" + r.timeMinutes + " min · " + r.kcal + " kcal · " + (loved ? "Loved" : cost) + "</span>" +
+        "<span class='day'>" + r.timeMinutes + " min · " + r.kcal + " cal · " + (loved ? "Loved" : cost) + "</span>" +
         "<span class='day'>" + escapeHtml(r.blurb || "") + "</span></span></button>";
     }).join("");
     const more = hits.length > cap ? "<p class='hint'>" + (hits.length - cap) + " more. Search to narrow.</p>" : "";
@@ -368,11 +373,11 @@
       photo(rec, "hero") +
       "<h2>" + escapeHtml(rec.name) + "</h2>" +
       "<p class='hint'>" + escapeHtml(rec.blurb || "") + "</p>" +
-      "<p class='macro'>" + rec.timeMinutes + " min · serves " + rec.serves + " · " + rec.kcal + " kcal</p>" +
+      "<p class='macro'>" + rec.timeMinutes + " min · serves " + rec.serves + " · " + rec.kcal + " cal</p>" +
       "<p class='macro'>" + rec.protein + "g protein · " + rec.carbs + "g carbs · " + rec.fat + "g fat</p>" +
       "<p class='hint'>" + escapeHtml(rec.cuisine) + " · " + label(rec.tier) + " · " + fmt(WhippPlanner.recipeCost(rec, state.prefs.people, state.prefs.shop)) + "</p>" +
       "<h3>Ingredients</h3><ul class='ings'>" + ings + "</ul>" +
-      "<h3>Method</h3><ol class='method'>" + steps + "</ol>" +
+      "<h3>Directions</h3><ol class='method'>" + steps + "</ol>" +
       (state.mealIndex != null ? "<button type='button' class='cta' id='swap'>Swap this meal</button>" : "") +
       "<button type='button' class='ghost' id='love'>" + (loved ? "Loved" : "Love this") + "</button>" +
       "</section>"
@@ -447,7 +452,7 @@
     });
     all("[data-app]").forEach((btn) => btn.onclick = () => {
       state.prefs.kitchen = toggle(state.prefs.kitchen, btn.getAttribute("data-app"));
-      if (!state.prefs.kitchen.length) state.prefs.kitchen = ["hob"];
+      if (!state.prefs.kitchen.length) state.prefs.kitchen = ["stove"];
       render(); save();
     });
     all("[data-store]").forEach((btn) => btn.onclick = () => {

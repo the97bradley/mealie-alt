@@ -1,18 +1,8 @@
-"""Store → market and price index, from app.whipp.core.Store.d() / b()."""
+"""US grocery stores and price index, from app.whipp.core.Store."""
 
 from __future__ import annotations
 
 STORE_MARKET = {
-    "sainsburys": "uk",
-    "tesco": "uk",
-    "aldi": "uk",
-    "lidl": "uk",
-    "asda": "uk",
-    "morrisons": "uk",
-    "waitrose": "uk",
-    "mands": "uk",
-    "coop": "uk",
-    "wholeFoodsUK": "uk",
     "walmart": "us",
     "kroger": "us",
     "target": "us",
@@ -38,41 +28,9 @@ STORE_MARKET = {
     "priceRite": "us",
     "groceryOutlet": "us",
     "amazonFresh": "us",
-    "woolworths": "au",
-    "coles": "au",
-    "aldiAU": "au",
-    "iga": "au",
-    "loblaws": "ca",
-    "noFrills": "ca",
-    "superstore": "ca",
-    "walmartCA": "ca",
-    "metro": "ca",
-    "sobeys": "ca",
-    "mercadona": "es",
-    "carrefour": "es",
-    "leclerc": "fr",
-    "carrefourFR": "fr",
-    "edeka": "de",
-    "rewe": "de",
-    "tescoIE": "ie",
-    "dunnes": "ie",
-    "superValu": "ie",
-    "aldiIE": "ie",
-    "lidlIE": "ie",
 }
 
-# Relative to the market's baseline store (Tesco/Kroger/Woolworths/…).
 STORE_INDEX = {
-    "sainsburys": 1.03,
-    "tesco": 1.0,
-    "aldi": 0.87,
-    "lidl": 0.88,
-    "asda": 0.98,
-    "morrisons": 1.02,
-    "waitrose": 1.2,
-    "mands": 1.22,
-    "coop": 1.12,
-    "wholeFoodsUK": 1.45,
     "walmart": 0.87,
     "kroger": 1.0,
     "target": 0.92,
@@ -98,32 +56,11 @@ STORE_INDEX = {
     "priceRite": 0.81,
     "groceryOutlet": 0.9,
     "amazonFresh": 0.85,
-    "woolworths": 1.0,
-    "coles": 1.0,
-    "aldiAU": 0.88,
-    "iga": 1.2,
-    "loblaws": 1.0,
-    "noFrills": 0.89,
-    "superstore": 0.94,
-    "walmartCA": 0.92,
-    "metro": 0.98,
-    "sobeys": 1.04,
-    "mercadona": 1.0,
-    "carrefour": 1.03,
-    "leclerc": 1.0,
-    "carrefourFR": 1.07,
-    "edeka": 1.07,
-    "rewe": 1.07,
-    "tescoIE": 1.0,
-    "dunnes": 1.02,
-    "superValu": 1.08,
-    "aldiIE": 0.89,
-    "lidlIE": 0.89,
 }
 
 
 def market_for(shop: str) -> str:
-    return STORE_MARKET.get(shop, "uk")
+    return STORE_MARKET.get(shop, "us")
 
 
 def index_for(shop: str) -> float:

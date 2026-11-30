@@ -18,7 +18,7 @@ DIET_ALLERGENS = {
     "noSesame": {"sesame"},
     "noCelery": {"celery"},
     "noMustard": {"mustard"},
-    "noSulphites": {"sulphites"},
+    "noSulphites": {"sulphites", "sulfites"},
     "noLupin": {"lupin"},
     "noShellfish": {"shellfish"},
     "noFish": {"fish"},
@@ -47,7 +47,7 @@ WEIGHTS = {
 
 @dataclass
 class Preferences:
-    shop: str = "tesco"
+    shop: str = "walmart"
     budget: float = 80.0
     people: int = 2
     priorities: list[str] = field(default_factory=list)

@@ -30,7 +30,7 @@ def _prefs(ns: argparse.Namespace) -> Preferences:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description="Generate a Whipp-style week plan for Mealie")
     p.add_argument("--catalog", required=True, help="recipes.json (Whipp catalog shape)")
-    p.add_argument("--store", default="tesco")
+    p.add_argument("--store", default="walmart")
     p.add_argument("--budget", type=float, default=80)
     p.add_argument("--people", type=int, default=2)
     p.add_argument("--diet", action="append")

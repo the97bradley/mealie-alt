@@ -17,7 +17,7 @@ def test_whipp_week_uses_tagged_recipes(api_client: TestClient, unique_user: Tes
         "weekStart": datetime.now(UTC).date().isoformat(),
         "budget": 80,
         "people": 2,
-        "store": "tesco",
+        "store": "walmart",
         "diets": ["vegan"],
         "cookingDays": [0, 1, 2],
         "mealsPerDay": 1,
@@ -27,7 +27,7 @@ def test_whipp_week_uses_tagged_recipes(api_client: TestClient, unique_user: Tes
     assert response.status_code == 200, response.text
     body = response.json()
     assert body["people"] == 2
-    assert body["store"] == "tesco"
+    assert body["store"] == "walmart"
     assert len(body["entries"]) == 3
     vegan_ids = {str(r.id) for r in vegan_recipes}
     for entry in body["entries"]:

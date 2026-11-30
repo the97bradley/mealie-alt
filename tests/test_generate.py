@@ -42,17 +42,17 @@ class PlannerTests(unittest.TestCase):
 
     def test_people_scales_cost(self):
         cheap = next(r for r in self.recipes if r["id"] == "chickpea-stew")
-        two = recipe_cost(cheap, 2, "tesco")
-        four = recipe_cost(cheap, 4, "tesco")
+        two = recipe_cost(cheap, 2, "walmart")
+        four = recipe_cost(cheap, 4, "walmart")
         self.assertAlmostEqual(four, two * 2, places=4)
 
     def test_store_index_changes_cost(self):
         recipe = next(r for r in self.recipes if r["id"] == "chicken-traybake")
-        tesco = recipe_cost(recipe, 2, "tesco")
-        waitrose = recipe_cost(recipe, 2, "waitrose")
-        aldi = recipe_cost(recipe, 2, "aldi")
-        self.assertGreater(waitrose, tesco)
-        self.assertLess(aldi, tesco)
+        kroger = recipe_cost(recipe, 2, "kroger")
+        whole = recipe_cost(recipe, 2, "wholeFoods")
+        aldi = recipe_cost(recipe, 2, "aldiUS")
+        self.assertGreater(whole, kroger)
+        self.assertLess(aldi, kroger)
 
     def test_tight_budget_sets_over_budget_flag(self):
         tight = Preferences(budget=8, people=2, cooking_days=[0, 1, 2, 3, 4])

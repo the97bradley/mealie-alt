@@ -18,10 +18,10 @@ def load_recipes(path: str | Path) -> list[dict[str, Any]]:
 
 def ingredient_unit_price(ingredient: dict[str, Any], market: str) -> float:
     prices = ingredient.get("prices") or {}
+    if ingredient.get("priceUS") is not None:
+        return float(ingredient["priceUS"])
     if market in prices and prices[market] is not None:
         return float(prices[market])
-    if market == "us" and ingredient.get("priceUS") is not None:
-        return float(ingredient["priceUS"])
     if ingredient.get("price") is not None:
         return float(ingredient["price"])
     return 0.0

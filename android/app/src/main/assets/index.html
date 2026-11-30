@@ -197,6 +197,52 @@
       border-radius: 12px;
       background: var(--hue, var(--lime-soft));
     }
+    .photo {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 12px;
+      object-fit: cover;
+      background: var(--lime-soft);
+    }
+    .hero {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 22px;
+      background: var(--lime-soft);
+      display: block;
+    }
+    .dish {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: clip;
+      padding: 0;
+      width: 100%;
+    }
+    .dish img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: var(--lime-soft);
+    }
+    .dish .body { padding: 0.75rem 0.85rem 0.9rem; min-width: 0; overflow-wrap: break-word; }
+    .dish .name { display: block; font-weight: 700; }
+    .dish .day { display: block; color: var(--ink-soft); font-size: 0.85rem; margin-top: 0.2rem; }
+    .method { padding-left: 1.2rem; margin: 0 0 1rem; }
+    .method li { margin: 0.4rem 0; }
+    .ings { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+    .ings li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.5rem;
+      padding: 0.4rem 0;
+      border-top: 1px solid var(--line);
+    }
+    h3 { font-size: 1.05rem; margin: 1.1rem 0 0.35rem; }
     .tabbar {
       position: fixed;
       left: 50%;

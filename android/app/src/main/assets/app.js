@@ -55,6 +55,14 @@
     return "hsl(" + (h % 360) + " 42% 72%)";
   }
 
+  function photo(rec, cls) {
+    if (rec && rec.image) {
+      return "<img class='" + cls + "' src='" + rec.image + "' alt='" + escapeHtml(rec.name) + "'>";
+    }
+    return "<span class='plate' style='--hue:" + hue(rec && rec.id) + "'></span>";
+  }
+
+
   function defaultPrefs() {
     return {
       shop: "tesco",
@@ -260,7 +268,7 @@
         }
         const rec = recipeById(row.meal.recipeId);
         return "<li><button type='button' class='meal' data-open='" + row.index + "'>" +
-          "<span class='plate' style='--hue:" + hue(row.meal.recipeId) + "'></span>" +
+          photo(rec, "photo") +
           "<span><span class='day'>" + DAYS[d] + "</span><span class='name'>" + escapeHtml(row.meal.name) + "</span></span>" +
           "<span class='price'>" + fmt(row.meal.cost) + (rec ? "<br>" + rec.timeMinutes + " min" : "") + "</span></button></li>";
       }).join("") + "</ol>" +
@@ -297,13 +305,22 @@
 
   function renderLibrary() {
     const q = (state.storeQuery || "").toLowerCase();
-    const rows = RECIPES.filter((r) => WhippPlanner.recipePasses(r, state.prefs) && r.name.toLowerCase().includes(q)).map((r) => {
+    const rows = RECIPES.filter((r) => {
+      const blob = (r.name + " " + (r.blurb || "") + " " + r.cuisine).toLowerCase();
+      return blob.includes(q);
+    }).map((r) => {
       const loved = (state.prefs.lovedDishes || []).indexOf(r.id) >= 0;
-      return "<button type='button' class='meal' data-recipe='" + r.id + "'><span class='plate' style='--hue:" + hue(r.id) + "'></span><span><span class='name'>" + escapeHtml(r.name) + "</span><span class='day'>" + r.timeMinutes + " min · " + r.kcal + " kcal</span></span><span>" + (loved ? "Loved" : fmt(WhippPlanner.recipeCost(r, state.prefs.people, state.prefs.shop))) + "</span></button>";
+      const cost = fmt(WhippPlanner.recipeCost(r, state.prefs.people, state.prefs.shop));
+      return "<button type='button' class='dish' data-recipe='" + r.id + "'>" +
+        photo(r, "hero") +
+        "<span class='body'><span class='name'>" + escapeHtml(r.name) + "</span>" +
+        "<span class='day'>" + r.timeMinutes + " min · " + r.kcal + " kcal · " + (loved ? "Loved" : cost) + "</span>" +
+        "<span class='day'>" + escapeHtml(r.blurb || "") + "</span></span></button>";
     }).join("");
     return (
       "<section class='screen'><p class='mark'>Whipp</p><h2>Recipes</h2>" +
-      "<input id='storeq' type='text' placeholder='Search' value='" + escapeHtml(state.storeQuery || "") + "'>" +
+      "<p class='hint'>" + RECIPES.length + " dishes. Search, then open one for the method.</p>" +
+      "<input id='storeq' type='text' placeholder='Search recipes' value='" + escapeHtml(state.storeQuery || "") + "'>" +
       "<div class='meals' style='margin-top:0.8rem'>" + rows + "</div></section>" + tabbar("library")
     );
   }
@@ -326,14 +343,20 @@
     const rec = recipeById(state.recipeId);
     if (!rec) return renderPlan();
     const loved = (state.prefs.lovedDishes || []).indexOf(rec.id) >= 0;
-    const ings = (rec.ingredients || []).map((i) => "<li>" + escapeHtml(i.name) + "</li>").join("");
+    const ings = (rec.ingredients || []).map((i) =>
+      "<li><span>" + escapeHtml(i.name) + "</span><span>" + escapeHtml(String(i.amount || "") + (i.unit ? " " + i.unit : "")) + "</span></li>"
+    ).join("");
+    const steps = (rec.steps || []).map((s) => "<li>" + escapeHtml(s) + "</li>").join("");
     return (
       "<section class='screen'><button type='button' class='back' id='back'>Back</button>" +
-      "<div class='plate' style='width:100%;height:10rem;border-radius:22px;--hue:" + hue(rec.id) + "'></div>" +
+      photo(rec, "hero") +
       "<h2>" + escapeHtml(rec.name) + "</h2>" +
-      "<p class='macro'>" + rec.timeMinutes + " min · " + rec.kcal + " kcal · " + rec.protein + "g protein</p>" +
-      "<p class='hint'>" + escapeHtml(rec.cuisine) + " · " + label(rec.tier) + "</p>" +
-      "<ul>" + ings + "</ul>" +
+      "<p class='hint'>" + escapeHtml(rec.blurb || "") + "</p>" +
+      "<p class='macro'>" + rec.timeMinutes + " min · serves " + rec.serves + " · " + rec.kcal + " kcal</p>" +
+      "<p class='macro'>" + rec.protein + "g protein · " + rec.carbs + "g carbs · " + rec.fat + "g fat</p>" +
+      "<p class='hint'>" + escapeHtml(rec.cuisine) + " · " + label(rec.tier) + " · " + fmt(WhippPlanner.recipeCost(rec, state.prefs.people, state.prefs.shop)) + "</p>" +
+      "<h3>Ingredients</h3><ul class='ings'>" + ings + "</ul>" +
+      "<h3>Method</h3><ol class='method'>" + steps + "</ol>" +
       (state.mealIndex != null ? "<button type='button' class='cta' id='swap'>Swap this meal</button>" : "") +
       "<button type='button' class='ghost' id='love'>" + (loved ? "Loved" : "Love this") + "</button>" +
       "</section>"

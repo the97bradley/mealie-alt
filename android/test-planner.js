@@ -30,6 +30,9 @@ assert(swapped.meals.length === 5, "swap keeps slot count");
 assert(swapped.meals[0].recipeId !== before, "swap should change the first meal");
 assert(new Set(swapped.meals.map((m) => m.recipeId)).size === 5, "swap should not duplicate the week");
 
+assert(RECIPES.length >= 19, "catalog should list the original dishes");
+assert(RECIPES.every((r) => r.steps && r.steps.length && r.image && r.blurb), "every recipe needs method, photo and blurb");
+
 const empty = planner.generateWeek(RECIPES, { ...prefs, cookingDays: [] }, 1);
 assert(empty.meals.length === 0, "no cooking days means no meals");
 

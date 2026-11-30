@@ -55,8 +55,15 @@
     return "hsl(" + (h % 360) + " 42% 72%)";
   }
 
+  const HERO = "https://d2hxodptfuw1p7.cloudfront.net/heroes/";
+
+  function heroUrl(rec) {
+    const slug = rec && (rec.photo || rec.id);
+    return slug ? HERO + slug + ".jpg" : "";
+  }
+
   function photo(rec, cls) {
-    const src = rec && (rec.image || (rec.photo ? "images/" + rec.photo + ".jpg" : ""));
+    const src = heroUrl(rec);
     if (src) {
       return "<img class='" + cls + "' src='" + src + "' alt='" + escapeHtml(rec.name) + "' loading='lazy' onerror=\"this.outerHTML='<span class=\\'plate\\' style=\\'--hue:" + hue(rec && rec.id) + "\\'></span>'\">";
     }

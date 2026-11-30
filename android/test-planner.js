@@ -34,6 +34,13 @@ assert(RECIPES.length >= 1479, "catalog should include the full Whipp recipe ban
 assert(RECIPES.every((r) => r.steps && r.steps.length && r.blurb && (r.image || r.photo)), "every recipe needs method, photo and blurb");
 assert(RECIPES.some((r) => r.id === "harissa-chicken-chickpea-traybake"), "known Whipp dish should be present");
 
+const { execFileSync } = require("child_process");
+const harissa = RECIPES.find((r) => r.id === "harissa-chicken-chickpea-traybake");
+const hero = "https://d2hxodptfuw1p7.cloudfront.net/heroes/" + harissa.photo + ".jpg";
+const head = execFileSync("curl", ["-sI", "-L", "--max-time", "20", hero], { encoding: "utf8" });
+assert(/HTTP\/\d(?:\.\d)? 200/.test(head), "hero CDN should serve " + hero + "\n" + head.slice(0, 200));
+assert(/content-type:\s*image\//i.test(head), "hero should be an image\n" + head.slice(0, 200));
+
 const empty = planner.generateWeek(RECIPES, { ...prefs, cookingDays: [] }, 1);
 assert(empty.meals.length === 0, "no cooking days means no meals");
 

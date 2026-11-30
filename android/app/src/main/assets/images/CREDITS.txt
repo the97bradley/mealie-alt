@@ -1,2 +1,2 @@
-Hero stills are the Whipp recipe-bank food photos at native 1200px, JPEG.
-Recipe names, ingredients, and methods are food recipes from that same bank (1479 dishes).
+Hero stills load from the recipe-bank CDN (https://d2hxodptfuw1p7.cloudfront.net/heroes/{photo}.jpg).
+The APK does not bundle those files. Offline, plates fall back to a color tile.

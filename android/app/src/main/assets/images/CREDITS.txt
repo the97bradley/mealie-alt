@@ -1,2 +1,2 @@
-Hero stills are the Whipp recipe-bank food photos, resized to 480px JPEG for the sideload APK.
+Hero stills are the Whipp recipe-bank food photos at native 1200px, JPEG.
 Recipe names, ingredients, and methods are food recipes from that same bank (1479 dishes).

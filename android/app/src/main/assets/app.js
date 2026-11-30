@@ -1,4 +1,5 @@
 (function () {
+  let RECIPES = [];
   const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const DIETS = [
     "vegetarian", "vegan", "pescatarian", "glutenFree", "dairyFree", "nutFree",
@@ -151,6 +152,10 @@
   }
 
   function generate(seed) {
+    if (!RECIPES.length) {
+      toast("Recipes are still loading.");
+      return;
+    }
     state.seed = seed == null ? (Date.now() >>> 0) : seed;
     state.plan = WhippPlanner.generateWeek(RECIPES, state.prefs, state.seed);
     state.checked = {};
@@ -313,10 +318,12 @@
 
   function renderLibrary() {
     const q = (state.storeQuery || "").toLowerCase();
-    const rows = RECIPES.filter((r) => {
+    const hits = RECIPES.filter((r) => {
       const blob = (r.name + " " + (r.blurb || "") + " " + r.cuisine).toLowerCase();
       return blob.includes(q);
-    }).map((r) => {
+    });
+    const cap = q.length >= 2 ? 40 : 24;
+    const rows = hits.slice(0, cap).map((r) => {
       const loved = (state.prefs.lovedDishes || []).indexOf(r.id) >= 0;
       const cost = fmt(WhippPlanner.recipeCost(r, state.prefs.people, state.prefs.shop));
       return "<button type='button' class='dish' data-recipe='" + r.id + "'>" +
@@ -325,11 +332,12 @@
         "<span class='day'>" + r.timeMinutes + " min · " + r.kcal + " kcal · " + (loved ? "Loved" : cost) + "</span>" +
         "<span class='day'>" + escapeHtml(r.blurb || "") + "</span></span></button>";
     }).join("");
+    const more = hits.length > cap ? "<p class='hint'>" + (hits.length - cap) + " more. Search to narrow.</p>" : "";
     return (
       "<section class='screen'><p class='mark'>Whipp</p><h2>Recipes</h2>" +
       "<p class='hint'>" + RECIPES.length + " dishes. Search, then open one for the method.</p>" +
       "<input id='storeq' type='text' placeholder='Search recipes' value='" + escapeHtml(state.storeQuery || "") + "'>" +
-      "<div class='meals' style='margin-top:0.8rem'>" + rows + "</div></section>" + tabbar("library")
+      "<div class='meals' style='margin-top:0.8rem'>" + rows + "</div>" + more + "</section>" + tabbar("library")
     );
   }
 
@@ -497,6 +505,35 @@
     if ($("#join")) $("#join").onclick = () => toast("This phone is already in a household. Leave it first.");
   }
 
-  if (!state.plan) state.route = "onboard";
-  render();
+  function boot() {
+    if (!state.plan) state.route = "onboard";
+    render();
+  }
+
+  window.onerror = function (msg) {
+    const root = document.getElementById("app");
+    if (root) {
+      root.innerHTML = "<section class='screen'><p class='mark'>Whipp</p><p class='hint'>" + escapeHtml(String(msg)) + "</p></section>";
+    }
+  };
+
+  const req = new XMLHttpRequest();
+  req.onload = function () {
+    if (req.status !== 200 && req.status !== 0) {
+      window.onerror("Could not load recipes.");
+      return;
+    }
+    try {
+      RECIPES = JSON.parse(req.responseText);
+      boot();
+    } catch (e) {
+      window.onerror(String(e && e.message ? e.message : e));
+    }
+  };
+  req.onerror = function () {
+    window.onerror("Could not load recipes.");
+  };
+  req.open("GET", "recipes.json");
+  req.overrideMimeType("application/json");
+  req.send();
 })();

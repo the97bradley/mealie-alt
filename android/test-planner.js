@@ -1,5 +1,8 @@
-const RECIPES = require("./app/src/main/assets/recipes.js");
+const fs = require("fs");
+const RECIPES = require("./app/src/main/assets/recipes.json");
 const planner = require("./app/src/main/assets/planner.js");
+const html = fs.readFileSync("./app/src/main/assets/index.html", "utf8");
+const app = fs.readFileSync("./app/src/main/assets/app.js", "utf8");
 
 function assert(cond, msg) {
   if (!cond) throw new Error(msg);
@@ -30,6 +33,9 @@ assert(swapped.meals.length === 5, "swap keeps slot count");
 assert(swapped.meals[0].recipeId !== before, "swap should change the first meal");
 assert(new Set(swapped.meals.map((m) => m.recipeId)).size === 5, "swap should not duplicate the week");
 
+assert(!html.includes("recipes.js"), "index must not block on recipes.js");
+assert(html.includes("recipes") || app.includes("recipes.json"), "catalog must load as JSON");
+assert(app.includes('req.open("GET", "recipes.json")'), "app must fetch recipes.json");
 assert(RECIPES.length >= 1479, "catalog should include the full Whipp recipe bank, got " + RECIPES.length);
 assert(RECIPES.every((r) => r.steps && r.steps.length && r.blurb && (r.image || r.photo)), "every recipe needs method, photo and blurb");
 assert(RECIPES.some((r) => r.id === "harissa-chicken-chickpea-traybake"), "known Whipp dish should be present");

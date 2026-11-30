@@ -3,235 +3,279 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>mealie-alt</title>
+  <title>Whipp</title>
+  <meta name="description" content="On-device weekly meal plans and a shop list, rebuilt from Whipp's recovered planner.">
   <style>
-    /* Hallmark · v2.0.0 · app · utilitarian kitchen ledger · theme: custom (by request) · stamp: mealie-alt week planner */
-    /* Critique · P4 I3 C4 T4 A4 S3 · a week of dinners against a grocery number, not a dashboard */
+    /* Hallmark · v2.0.0 · app · reconstructed kitchen planner · theme: custom · stamp: JADX DietTag/Priority/Appliance/UserPreferences/WeekPlan/ShopList + DEX copy; tokens from whipp.app CSS 2026-11-30; no Play shots */
+    /* Critique · P4 I4 C4 T4 A4 S4 · a week against a grocery cap, not a dashboard */
+    /* Hallmark · copy: verbatim · DEX strings kept as recovered */
     :root {
-      --paper: #f3ead7;
-      --ink: #1f1a14;
-      --muted: #6a5f50;
-      --line: #d4c6a8;
-      --accent: #2f5d3a;
-      --accent-ink: #f3ead7;
+      --forest: #14301E;
+      --forest-2: #1E4429;
+      --forest-3: #0E2316;
+      --lime: #DDFC5C;
+      --lime-soft: #E9F2D0;
+      --cream: #F7F6F1;
+      --paper: #EFEDE5;
+      --card: #FBFBF6;
+      --ink: #14301E;
+      --ink-soft: rgba(20, 48, 30, 0.64);
+      --ink-faint: rgba(20, 48, 30, 0.42);
+      --line: rgba(20, 48, 30, 0.1);
+      --line-2: rgba(20, 48, 30, 0.16);
       --warn: #8a3b1e;
-      --card: #fffaf0;
-      --font-body: ui-sans-serif, system-ui, sans-serif;
-      --font-display: ui-serif, "Iowan Old Style", Georgia, serif;
-      --pad: 1.25rem;
+      --cream-soft: rgba(247, 246, 241, 0.72);
+      --cream-faint: rgba(247, 246, 241, 0.7);
+      --cream-line: rgba(247, 246, 241, 0.28);
+      --cream-line-2: rgba(247, 246, 241, 0.32);
+      --cream-muted: rgba(247, 246, 241, 0.75);
+      --over: #ffb4a2;
+      --sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --display: "Pacifico", var(--sans);
+      --pad: 1.15rem;
       --max: 28rem;
-      --focus: 2px solid var(--accent);
+      --focus: 2px solid var(--lime);
+      --radius: 18px;
+    }
+    @font-face {
+      font-family: "Pacifico";
+      src: url("fonts/Pacifico-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
     }
     html, body { overflow-x: clip; }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--cream);
       color: var(--ink);
-      font-family: var(--font-body);
+      font-family: var(--sans);
       font-size: 1rem;
       line-height: 1.45;
-      padding: calc(env(safe-area-inset-top) + 0.75rem) var(--pad) calc(env(safe-area-inset-bottom) + 2rem);
+      min-height: 100dvh;
     }
-    .wrap { max-width: var(--max); margin: 0 auto; }
-    h1 {
-      font-family: var(--font-display);
-      font-size: 2.1rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      margin: 0 0 0.25rem;
-    }
-    .lede { color: var(--muted); margin: 0 0 1.5rem; max-width: 22rem; }
-    label { display: block; font-size: 0.9rem; color: var(--muted); margin: 0.85rem 0 0.3rem; }
-    input[type="number"], select {
-      width: 100%;
-      font: inherit;
-      color: var(--ink);
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 0;
-      padding: 0.7rem 0.75rem;
-    }
-    input:focus-visible, select:focus-visible, button:focus-visible, .chip:focus-visible {
+    #app { max-width: var(--max); margin: 0 auto; min-height: 100dvh; position: relative; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible, .chip:focus-visible, .rowbtn:focus-visible {
       outline: var(--focus);
-      outline-offset: 2px;
+      outline-offset: 3px;
     }
-    .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.75rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip {
-      font: inherit;
-      font-size: 0.9rem;
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 0.4rem 0.7rem;
+    button:active, .chip:active, .rowbtn:active, .cta:active, .ghost:active { opacity: 0.82; }
+    .screen { padding: calc(env(safe-area-inset-top) + 0.9rem) var(--pad) calc(env(safe-area-inset-bottom) + 5.5rem); }
+    .screen.forest {
+      background: var(--forest);
+      color: var(--card);
+      min-height: 100dvh;
+      padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
     }
-    .chip[aria-pressed="true"] {
-      background: var(--accent);
-      color: var(--accent-ink);
-      border-color: var(--accent);
+    .mark {
+      font-family: var(--display);
+      font-size: 2.6rem;
+      line-height: 1;
+      margin: 0;
+      font-weight: 400;
     }
-    .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
-    .days .chip { padding: 0.45rem 0; text-align: center; }
-    button.plan {
-      width: 100%;
-      margin-top: 1.35rem;
-      font: inherit;
-      font-size: 1.05rem;
-      background: var(--accent);
-      color: var(--accent-ink);
-      border: 0;
-      padding: 0.95rem 1rem;
-    }
-    button.plan:disabled { opacity: 0.5; }
-    #status { min-height: 1.3rem; color: var(--warn); margin: 0.6rem 0 0; font-size: 0.9rem; }
-    .sheet {
-      margin-top: 1.75rem;
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 1rem;
-    }
-    .sheet h2 {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 600;
+    .lede { color: var(--ink-soft); margin: 0.4rem 0 1.3rem; max-width: 22rem; }
+    .forest .lede { color: var(--cream-soft); }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       margin: 0 0 0.4rem;
-    }
-    .spend { color: var(--muted); margin: 0 0 1rem; }
-    .spend.over { color: var(--warn); }
-    ol.meals { list-style: none; padding: 0; margin: 0 0 1.25rem; }
-    ol.meals li {
-      display: grid;
-      grid-template-columns: 4.2rem minmax(0, 1fr) auto;
-      gap: 0.5rem;
-      padding: 0.55rem 0;
-      border-top: 1px solid var(--line);
       overflow-wrap: break-word;
       min-width: 0;
+      text-wrap: balance;
     }
-    .day { color: var(--muted); }
-    .price { font-variant-numeric: tabular-nums; }
-    .groceries { list-style: none; padding: 0; margin: 0; }
-    .groceries li {
+    .hint { color: var(--ink-soft); margin: 0 0 1rem; font-size: 0.95rem; }
+    .forest .hint { color: var(--cream-faint); }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.92rem;
+    }
+    .chip[aria-pressed="true"] {
+      background: var(--forest);
+      color: var(--lime);
+      border-color: var(--forest);
+    }
+    .forest .chip {
+      background: transparent;
+      color: var(--card);
+      border-color: var(--cream-line);
+    }
+    .forest .chip[aria-pressed="true"] {
+      background: var(--lime);
+      color: var(--forest);
+      border-color: var(--lime);
+    }
+    .cta {
+      width: 100%;
+      background: var(--lime);
+      color: var(--forest);
+      border: 0;
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-top: 1.2rem;
+    }
+    .cta:disabled { background: var(--paper); color: var(--ink-faint); pointer-events: none; }
+    .ghost {
+      width: 100%;
+      background: transparent;
+      border: 1.5px solid var(--line-2);
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      font-weight: 700;
+      margin-top: 0.55rem;
+    }
+    .forest .ghost { border-color: var(--cream-line-2); color: var(--card); }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--lime); }
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line-2);
+      border-radius: 12px;
+      padding: 0.7rem 0.75rem;
+    }
+    .days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.3rem; }
+    .days .chip { padding: 0.5rem 0; text-align: center; }
+    .stores { display: flex; flex-direction: column; gap: 0.4rem; max-height: 52dvh; overflow: auto; }
+    .rowbtn {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 0.5rem;
-      padding: 0.35rem 0;
-      border-top: 1px solid var(--line);
-      overflow-wrap: break-word;
-      min-width: 0;
+      text-align: left;
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem;
     }
-    noscript p { max-width: 22rem; }
+    .rowbtn[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); }
+    .spend {
+      background: var(--forest);
+      color: var(--card);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      margin: 0.4rem 0 1rem;
+    }
+    .spend b { color: var(--lime); font-size: 1.35rem; }
+    .spend.over b { color: var(--over); }
+    .meals { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+    .meal {
+      display: grid;
+      grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+      gap: 0.65rem;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.7rem 0.8rem;
+      width: 100%;
+      text-align: left;
+    }
+    .meal .day { display: block; color: var(--ink-soft); font-size: 0.85rem; }
+    .meal .name { display: block; font-weight: 700; overflow-wrap: break-word; min-width: 0; }
+    .meal .price { font-variant-numeric: tabular-nums; font-weight: 700; }
+    .empty { color: var(--ink-faint); font-style: normal; }
+    .plate {
+      width: 3.1rem;
+      height: 3.1rem;
+      border-radius: 12px;
+      background: var(--hue, var(--lime-soft));
+    }
+    .tabbar {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 0;
+      width: min(100%, var(--max));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--cream);
+      border-top: 1px solid var(--line);
+      padding: 0.35rem 0.4rem calc(env(safe-area-inset-bottom) + 0.35rem);
+    }
+    .tabbar button {
+      background: transparent;
+      border: 0;
+      padding: 0.55rem 0.2rem;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+    .tabbar button[aria-current="page"] { color: var(--forest); font-weight: 800; }
+    .aisle { margin: 1rem 0 0.35rem; color: var(--ink-soft); font-size: 0.88rem; }
+    .groc {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--line);
+    }
+    .groc.done { color: var(--ink-faint); text-decoration: line-through; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 5.2rem;
+      transform: translateX(-50%);
+      background: var(--forest);
+      color: var(--card);
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      width: min(24rem, calc(100% - 2rem));
+      z-index: 5;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--forest);
+      color: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: calc(env(safe-area-inset-top) + 2rem) var(--pad) calc(env(safe-area-inset-bottom) + 2rem);
+      z-index: 8;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .overlay h2 { font-size: 1.8rem; }
+    .macro { display: flex; gap: 0.8rem; color: var(--ink-soft); font-size: 0.9rem; flex-wrap: wrap; }
+    .stepper { display: flex; gap: 0.5rem; align-items: center; }
+    .stepper button {
+      width: 2.4rem; height: 2.4rem; border-radius: 999px;
+      border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-weight: 800;
+    }
+    .overlay .hint { color: var(--cream-faint); }
+    .back {
+      background: transparent; border: 0; padding: 0; margin: 0 0 0.8rem;
+      color: var(--ink-soft); font-weight: 700;
+    }
+    .forest .back { color: var(--cream-muted); }
+    noscript p { padding: var(--pad); max-width: 22rem; }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>This week’s dinners</h1>
-    <p class="lede">Budget, people, store, and diet. The same scoring Whipp used, on your phone.</p>
-    <noscript><p>Turn on JavaScript to build a week.</p></noscript>
-    <form id="form">
-      <div class="row">
-        <div>
-          <label for="budget">Budget</label>
-          <input id="budget" name="budget" type="number" min="10" max="400" step="1" value="80">
-        </div>
-        <div>
-          <label for="people">People</label>
-          <input id="people" name="people" type="number" min="1" max="8" step="1" value="2">
-        </div>
-      </div>
-      <label for="store">Store</label>
-      <select id="store" name="store">
-        <option value="tesco" selected>Tesco</option>
-        <option value="aldi">Aldi</option>
-        <option value="sainsburys">Sainsbury’s</option>
-        <option value="waitrose">Waitrose</option>
-        <option value="walmart">Walmart</option>
-        <option value="kroger">Kroger</option>
-      </select>
-      <label>Diet</label>
-      <div class="chips" id="diets">
-        <button type="button" class="chip" data-diet="vegan" aria-pressed="false">vegan</button>
-        <button type="button" class="chip" data-diet="vegetarian" aria-pressed="false">vegetarian</button>
-        <button type="button" class="chip" data-diet="pescatarian" aria-pressed="false">pescatarian</button>
-        <button type="button" class="chip" data-diet="glutenFree" aria-pressed="false">gluten free</button>
-        <button type="button" class="chip" data-diet="dairyFree" aria-pressed="false">dairy free</button>
-      </div>
-      <label>Cooking days</label>
-      <div class="days" id="days">
-        <button type="button" class="chip" data-day="0" aria-pressed="true">M</button>
-        <button type="button" class="chip" data-day="1" aria-pressed="true">T</button>
-        <button type="button" class="chip" data-day="2" aria-pressed="true">W</button>
-        <button type="button" class="chip" data-day="3" aria-pressed="true">T</button>
-        <button type="button" class="chip" data-day="4" aria-pressed="true">F</button>
-        <button type="button" class="chip" data-day="5" aria-pressed="false">S</button>
-        <button type="button" class="chip" data-day="6" aria-pressed="false">S</button>
-      </div>
-      <button class="plan" type="submit">Plan the week</button>
-      <p id="status" role="status"></p>
-    </form>
-    <section class="sheet" id="result" hidden>
-      <h2>Plan</h2>
-      <p class="spend" id="spend"></p>
-      <ol class="meals" id="meals"></ol>
-      <h2>Groceries</h2>
-      <ul class="groceries" id="groceries"></ul>
-    </section>
-  </div>
+  <noscript><p>Turn on JavaScript to plan a week.</p></noscript>
+  <div id="app"></div>
   <script src="recipes.js"></script>
   <script src="planner.js"></script>
-  <script>
-    const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    function selected(root, attr) {
-      return [...root.querySelectorAll('[aria-pressed="true"]')].map((el) => el.getAttribute(attr));
-    }
-    document.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
-      });
-    });
-    document.getElementById("form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const store = document.getElementById("store").value;
-      const currency = ["walmart", "kroger"].includes(store) ? "USD" : "GBP";
-      const fmt = new Intl.NumberFormat(undefined, { style: "currency", currency });
-      const prefs = {
-        shop: store,
-        budget: Number(document.getElementById("budget").value),
-        people: Number(document.getElementById("people").value),
-        diets: selected(document.getElementById("diets"), "data-diet"),
-        cookingDays: selected(document.getElementById("days"), "data-day").map(Number),
-        kitchen: ["oven", "hob", "microwave"],
-        mealsPerDay: 1,
-        kidFriendly: false,
-        dislikes: [],
-        priorities: [],
-      };
-      const plan = WhippPlanner.generateWeek(RECIPES, prefs, 7);
-      const status = document.getElementById("status");
-      const result = document.getElementById("result");
-      if (!plan.meals.length) {
-        status.textContent = "Nothing in this catalog matches those filters.";
-        result.hidden = true;
-        return;
-      }
-      status.textContent = "";
-      const spend = document.getElementById("spend");
-      spend.textContent = plan.overBudget
-        ? fmt.format(plan.estSpent) + " over a " + fmt.format(plan.budget) + " budget"
-        : fmt.format(plan.estSpent) + " of " + fmt.format(plan.budget);
-      spend.classList.toggle("over", plan.overBudget);
-      document.getElementById("meals").innerHTML = plan.meals.map((m) =>
-        "<li><span class='day'>" + DAYS[m.day] + "</span><span>" + m.name + "</span><span class='price'>" + fmt.format(m.cost) + "</span></li>"
-      ).join("");
-      document.getElementById("groceries").innerHTML = plan.groceries.map((g) =>
-        "<li><span>" + g.name + ", " + Math.round(g.amount) + g.unit + "</span><span class='price'>" + fmt.format(g.estPrice) + "</span></li>"
-      ).join("");
-      result.hidden = false;
-    });
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>

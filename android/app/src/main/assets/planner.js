@@ -45,49 +45,29 @@
   };
 
   const STORE_MARKET = {
-    sainsburys: "uk",
-    tesco: "uk",
-    aldi: "uk",
-    lidl: "uk",
-    asda: "uk",
-    morrisons: "uk",
-    waitrose: "uk",
-    mands: "uk",
-    coop: "uk",
-    wholeFoodsUK: "uk",
-    walmart: "us",
-    kroger: "us",
-    target: "us",
-    aldiUS: "us",
-    publix: "us",
-    safeway: "us",
-    wholeFoods: "us",
-    wegmans: "us",
-    traderJoes: "us",
-    costco: "us",
+    sainsburys: "uk", tesco: "uk", aldi: "uk", lidl: "uk", asda: "uk", morrisons: "uk",
+    waitrose: "uk", mands: "uk", coop: "uk", wholeFoodsUK: "uk", walmart: "us", kroger: "us",
+    target: "us", aldiUS: "us", publix: "us", safeway: "us", wholeFoods: "us", wegmans: "us",
+    traderJoes: "us", costco: "us", heb: "us", meijer: "us", stopShop: "us", foodLion: "us",
+    winco: "us", staterBros: "us", sprouts: "us", shopRite: "us", bjs: "us", giant: "us",
+    weis: "us", marketBasket: "us", priceRite: "us", groceryOutlet: "us", amazonFresh: "us",
+    woolworths: "au", coles: "au", aldiAU: "au", iga: "au", loblaws: "ca", noFrills: "ca",
+    superstore: "ca", walmartCA: "ca", metro: "ca", sobeys: "ca", mercadona: "es",
+    carrefour: "es", leclerc: "fr", carrefourFR: "fr", edeka: "de", rewe: "de", tescoIE: "ie",
+    dunnes: "ie", superValu: "ie", aldiIE: "ie", lidlIE: "ie",
   };
 
   const STORE_INDEX = {
-    sainsburys: 1.03,
-    tesco: 1.0,
-    aldi: 0.87,
-    lidl: 0.88,
-    asda: 0.98,
-    morrisons: 1.02,
-    waitrose: 1.2,
-    mands: 1.22,
-    coop: 1.12,
-    wholeFoodsUK: 1.45,
-    walmart: 0.87,
-    kroger: 1.0,
-    target: 0.92,
-    aldiUS: 0.8,
-    publix: 1.05,
-    safeway: 0.95,
-    wholeFoods: 1.22,
-    wegmans: 0.94,
-    traderJoes: 1.0,
-    costco: 0.72,
+    sainsburys: 1.03, tesco: 1.0, aldi: 0.87, lidl: 0.88, asda: 0.98, morrisons: 1.02,
+    waitrose: 1.2, mands: 1.22, coop: 1.12, wholeFoodsUK: 1.45, walmart: 0.87, kroger: 1.0,
+    target: 0.92, aldiUS: 0.8, publix: 1.05, safeway: 0.95, wholeFoods: 1.22, wegmans: 0.94,
+    traderJoes: 1.0, costco: 0.72, heb: 0.87, meijer: 0.96, stopShop: 1.02, foodLion: 0.98,
+    winco: 0.84, staterBros: 1.01, sprouts: 1.2, shopRite: 0.97, bjs: 0.73, giant: 0.98,
+    weis: 0.98, marketBasket: 0.85, priceRite: 0.81, groceryOutlet: 0.9, amazonFresh: 0.85,
+    woolworths: 1.0, coles: 1.0, aldiAU: 0.88, iga: 1.2, loblaws: 1.0, noFrills: 0.89,
+    superstore: 0.94, walmartCA: 0.92, metro: 0.98, sobeys: 1.04, mercadona: 1.0,
+    carrefour: 1.03, leclerc: 1.0, carrefourFR: 1.07, edeka: 1.07, rewe: 1.07, tescoIE: 1.0,
+    dunnes: 1.02, superValu: 1.08, aldiIE: 0.89, lidlIE: 0.89,
   };
 
   function mulberry32(seed) {
@@ -335,7 +315,10 @@
       for (let slot = 0; slot < mealsPerDay; slot++) {
         const left = slotsNeeded - meals.length;
         const perMeal = Math.max(remaining / Math.max(left, 1), 0.01);
-        const weighted = catalog.map((recipe) => [
+        // shortcut: original bank is 1479 dishes; this fixture is tiny, so skip ids already on the week.
+        const pool = catalog.filter((r) => !picked.some((p) => p.id === r.id));
+        const source = pool.length ? pool : catalog;
+        const weighted = source.map((recipe) => [
           recipe,
           scoreRecipe(recipe, prefs, picked, perMeal, recent, prefs.people),
         ]);
@@ -368,10 +351,57 @@
     };
   }
 
+  function swapMeal(plan, recipes, prefs, index, seed) {
+    const current = plan.meals[index];
+    if (!current) return plan;
+    const exclude = new Set(plan.meals.map((m) => m.recipeId));
+    const catalog = recipes.filter((r) => recipePasses(r, prefs) && !exclude.has(r.id));
+    if (!catalog.length) return plan;
+    const rng = mulberry32(seed == null ? Date.now() : seed >>> 0);
+    const remaining = Number(prefs.budget) - (plan.estSpent - current.cost);
+    const left = Math.max(plan.meals.length - index, 1);
+    const perMeal = Math.max(remaining / left, 0.01);
+    const picked = plan.meals
+      .filter((_, i) => i !== index)
+      .map((m) => recipes.find((r) => r.id === m.recipeId))
+      .filter(Boolean);
+    const recent = new Set(prefs.recentIds || []);
+    const weighted = catalog.map((recipe) => [
+      recipe,
+      scoreRecipe(recipe, prefs, picked, perMeal, recent, prefs.people),
+    ]);
+    const recipe = pickWeighted(weighted, rng);
+    const cost = recipeCost(recipe, prefs.people, prefs.shop);
+    const meals = plan.meals.slice();
+    meals[index] = {
+      recipeId: recipe.id,
+      day: current.day,
+      slot: current.slot,
+      name: recipe.name || recipe.id,
+      cost,
+      proteinType: String(recipe.proteinType || ""),
+      cuisine: String(recipe.cuisine || ""),
+    };
+    const chosen = meals.map((m) => recipes.find((r) => r.id === m.recipeId)).filter(Boolean);
+    const spent = meals.reduce((sum, m) => sum + m.cost, 0);
+    return {
+      store: prefs.shop,
+      budget: prefs.budget,
+      people: prefs.people,
+      meals,
+      estSpent: spent,
+      overBudget: spent > prefs.budget + 0.01,
+      mealsPerDay: plan.mealsPerDay,
+      groceries: groceries(chosen, prefs.people, prefs.shop),
+    };
+  }
+
   const api = {
     generateWeek,
+    swapMeal,
     recipePasses,
     recipeCost,
+    STORE_MARKET,
     INCLUSIVE_DIETS,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;

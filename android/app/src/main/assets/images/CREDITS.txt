@@ -1,19 +1,2 @@
-beef-ragu: File:Tagliatelle Bolognese con ragu.jpg — CC BY-SA 2.0 — FotoosVanRobin — https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tagliatelle_Bolognese_con_ragu.jpg/960px-Tagliatelle_Bolognese_con_ragu.jpg
-salmon-bowl: File:Harakomesi-01.JPG — CC BY-SA 3.0 — クリオネサラダ — https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Harakomesi-01.JPG/960px-Harakomesi-01.JPG
-lentil-dal: File:Daal after Tadka Pulse Soup India.jpg — CC BY-SA 2.0 — aimee rivers — https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Daal_after_Tadka_Pulse_Soup_India.jpg/960px-Daal_after_Tadka_Pulse_Soup_India.jpg
-pork-chops: File:A Three Pork chops on the fry pan.jpg — CC BY-SA 4.0 — Peachyeung316 — https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/A_Three_Pork_chops_on_the_fry_pan.jpg/960px-A_Three_Pork_chops_on_the_fry_pan.jpg
-mushroom-risotto: File:Mushroom Risotto (4789409441).jpg — CC BY-SA 2.0 — Katrin Gilger — https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Mushroom_Risotto_%284789409441%29.jpg/960px-Mushroom_Risotto_%284789409441%29.jpg
-turkey-chilli: File:Chili-con-carne.jpg — CC BY-SA 3.0 — Kazvorpal — https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Chili-con-carne.jpg/960px-Chili-con-carne.jpg
-prawn-linguine: File:Cucina Paradiso - November 2023 - Sarah Stierch 07.jpg — CC BY 4.0 — Missvain — https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Cucina_Paradiso_-_November_2023_-_Sarah_Stierch_07.jpg/960px-Cucina_Paradiso_-_November_2023_-_Sarah_Stierch_07.jpg
-black-bean-tacos: File:Black bean corn tacos at Down The Rabbit Hole 2018.jpg — CC BY-SA 4.0 — FakirNL — https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg/960px-Black_bean_corn_tacos_at_Down_The_Rabbit_Hole_2018.jpg
-yogurt-chicken: File:Chicken Tikka12.jpg — CC BY 4.0 — SyedJos1657G — https://upload.wikimedia.org/wikipedia/commons/3/3d/Chicken_Tikka12.jpg
-jacket-potato-beans: File:Baked Beans & Mature Cheddar Jacket - Jonny's 2026-06-12.jpg — CC0 — Andy Li — https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Baked_Beans_%26_Mature_Cheddar_Jacket_-_Jonny%27s_2026-06-12.jpg/960px-Baked_Beans_%26_Mature_Cheddar_Jacket_-_Jonny%27s_2026-06-12.jpg
-shakshuka: File:Breakfast of bread and shakshuka at Artjuna cafe, Goa.jpg — CC BY-SA 4.0 — Soumendrak — https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Breakfast_of_bread_and_shakshuka_at_Artjuna_cafe%2C_Goa.jpg/960px-Breakfast_of_bread_and_shakshuka_at_Artjuna_cafe%2C_Goa.jpg
-slow-beef-stew: File:Beef -stew with -carrots, -mushrooms, -peas, and -potatoes served in a -sourdough -bread bowl.jpg — CC BY 2.0 — L.A. Foodie — https://upload.wikimedia.org/wikipedia/commons/1/12/Beef_-stew_with_-carrots%2C_-mushrooms%2C_-peas%2C_and_-potatoes_served_in_a_-sourdough_-bread_bowl.jpg
-chickpea-stew: File:Chana masala.jpg — CC BY-SA 2.0 — https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chana_masala.jpg/960px-Chana_masala.jpg
-baked-gnocchi: File:Gnocchi.jpg — CC BY-SA 3.0 — https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Gnocchi.jpg/960px-Gnocchi.jpg
-sesame-noodles: File:Dan dan mian.jpg — CC BY-SA 4.0 — https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Dan_dan_mian.jpg/960px-Dan_dan_mian.jpg
-egg-fried-rice: File:Fried rice.jpg — CC BY-SA 3.0 — https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Fried_rice.jpg/960px-Fried_rice.jpg
-chicken-traybake: original generated photo for mealie-alt
-tofu-stir-fry: original generated photo for mealie-alt
-halloumi-tray: original generated photo for mealie-alt
+Hero stills are the Whipp recipe-bank food photos, resized to 480px JPEG for the sideload APK.
+Recipe names, ingredients, and methods are food recipes from that same bank (1479 dishes).

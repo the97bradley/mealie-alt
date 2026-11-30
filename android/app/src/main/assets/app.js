@@ -56,8 +56,9 @@
   }
 
   function photo(rec, cls) {
-    if (rec && rec.image) {
-      return "<img class='" + cls + "' src='" + rec.image + "' alt='" + escapeHtml(rec.name) + "'>";
+    const src = rec && (rec.image || (rec.photo ? "images/" + rec.photo + ".jpg" : ""));
+    if (src) {
+      return "<img class='" + cls + "' src='" + src + "' alt='" + escapeHtml(rec.name) + "' loading='lazy' onerror=\"this.outerHTML='<span class=\\'plate\\' style=\\'--hue:" + hue(rec && rec.id) + "\\'></span>'\">";
     }
     return "<span class='plate' style='--hue:" + hue(rec && rec.id) + "'></span>";
   }
@@ -344,7 +345,7 @@
     if (!rec) return renderPlan();
     const loved = (state.prefs.lovedDishes || []).indexOf(rec.id) >= 0;
     const ings = (rec.ingredients || []).map((i) =>
-      "<li><span>" + escapeHtml(i.name) + "</span><span>" + escapeHtml(String(i.amount || "") + (i.unit ? " " + i.unit : "")) + "</span></li>"
+      "<li><span>" + escapeHtml(i.name) + "</span><span>" + escapeHtml(i.displayQty || (String(i.amount || "") + (i.unit ? " " + i.unit : ""))) + "</span></li>"
     ).join("");
     const steps = (rec.steps || []).map((s) => "<li>" + escapeHtml(s) + "</li>").join("");
     return (
